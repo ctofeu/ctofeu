@@ -1,0 +1,312 @@
+---
+import { ALL_VISIBILITIES, type ProjectEntry } from '../types/project';
+import { portfolioText, visibilityLabels } from '../i18n/translations';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  projects: ProjectEntry[];
+  compactIntro?: boolean;
+}
+
+const { projects, compactIntro = false } = Astro.props;
+const allTags = [...new Set(projects.flatMap((p) => p.tags))].sort((a, b) =>
+  a.localeCompare(b, 'en', { sensitivity: 'base' }),
+);
+const totalCount = projects.length;
+---
+
+<section class="portfolio-intro">
+  <p class="eyebrow">
+    <span data-i18n-lang="de">{portfolioText.eyebrow.de}</span>
+    <span data-i18n-lang="en">{portfolioText.eyebrow.en}</span>
+  </p>
+  <h1>
+    <span data-i18n-lang="de">{portfolioText.title.de}</span>
+    <span data-i18n-lang="en">{portfolioText.title.en}</span>
+  </h1>
+  <p class="lead">
+    {
+      compactIntro ? (
+        <>
+          <span data-i18n-lang="de">{portfolioText.compactIntro.de}</span>
+          <span data-i18n-lang="en">{portfolioText.compactIntro.en}</span>
+        </>
+      ) : (
+        <>
+          <span data-i18n-lang="de">{portfolioText.intro.de}</span>
+          <span data-i18n-lang="en">{portfolioText.intro.en}</span>
+        </>
+      )
+    }
+  </p>
+</section>
+
+<section
+  class="filter-panel"
+  data-portfolio-filters
+  data-total-count={totalCount}
+  aria-label="Project filters"
+>
+  <div class="filter-row">
+    <span class="filter-label">
+      <span data-i18n-lang="de">{portfolioText.filterVisibility.de}</span>
+      <span data-i18n-lang="en">{portfolioText.filterVisibility.en}</span>
+    </span>
+    <div class="chip-group" role="group" aria-label={portfolioText.filterVisibility.de}>
+      <button
+        type="button"
+        class="chip"
+        data-filter-visibility="all"
+        aria-pressed="true"
+      >
+        <span data-i18n-lang="de">{portfolioText.all.de}</span>
+        <span data-i18n-lang="en">{portfolioText.all.en}</span>
+      </button>
+      {ALL_VISIBILITIES.map((vis) => (
+        <button
+          type="button"
+          class="chip"
+          data-filter-visibility={vis}
+          aria-pressed="false"
+        >
+          <span data-i18n-lang="de">{visibilityLabels[vis].de}</span>
+          <span data-i18n-lang="en">{visibilityLabels[vis].en}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="filter-row">
+    <span class="filter-label">
+      <span data-i18n-lang="de">{portfolioText.filterLanguage.de}</span>
+      <span data-i18n-lang="en">{portfolioText.filterLanguage.en}</span>
+    </span>
+    <div class="chip-group" role="group" aria-label={portfolioText.filterLanguage.de}>
+      <button
+        type="button"
+        class="chip"
+        data-filter-language="all"
+        aria-pressed="true"
+      >
+        <span data-i18n-lang="de">{portfolioText.all.de}</span>
+        <span data-i18n-lang="en">{portfolioText.all.en}</span>
+      </button>
+      <button
+        type="button"
+        class="chip"
+        data-filter-language="de"
+        aria-pressed="false"
+      >
+        DE
+      </button>
+      <button
+        type="button"
+        class="chip"
+        data-filter-language="en"
+        aria-pressed="false"
+      >
+        EN
+      </button>
+    </div>
+  </div>
+
+  {
+    allTags.length > 0 && (
+      <div class="filter-row">
+        <span class="filter-label">
+          <span data-i18n-lang="de">{portfolioText.filterTags.de}</span>
+          <span data-i18n-lang="en">{portfolioText.filterTags.en}</span>
+        </span>
+        <div class="chip-group" role="group" aria-label={portfolioText.filterTags.de}>
+          {allTags.map((tag) => (
+            <button
+              type="button"
+              class="chip"
+              data-filter-tag={tag}
+              aria-pressed="false"
+            >
+              {tag}
+            </button>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  <div class="filter-status">
+    <span id="filter-count" aria-live="polite">
+      {totalCount} von {totalCount} Projekten
+    </span>
+    <button
+      type="button"
+      class="link-btn"
+      id="filter-reset"
+      disabled
+    >
+      <span data-i18n-lang="de">{portfolioText.reset.de}</span>
+      <span data-i18n-lang="en">{portfolioText.reset.en}</span>
+    </button>
+  </div>
+</section>
+
+<div class="projects-grid" id="projects-grid">
+  {projects.map((project) => <ProjectCard project={project} />)}
+</div>
+
+<div class="empty-state" id="projects-empty" hidden>
+  <h3>
+    <span data-i18n-lang="de">{portfolioText.emptyTitle.de}</span>
+    <span data-i18n-lang="en">{portfolioText.emptyTitle.en}</span>
+  </h3>
+  <p>
+    <span data-i18n-lang="de">{portfolioText.emptyHint.de}</span>
+    <span data-i18n-lang="en">{portfolioText.emptyHint.en}</span>
+  </p>
+  <button type="button" class="btn btn-secondary" id="empty-reset">
+    <span data-i18n-lang="de">{portfolioText.reset.de}</span>
+    <span data-i18n-lang="en">{portfolioText.reset.en}</span>
+  </button>
+</div>
+
+<p class="maintenance-note">
+  <span data-i18n-lang="de">
+    Hinweis: Die Daten werden manuell in <code>src/data/projects.json</code> gepflegt.
+  </span>
+  <span data-i18n-lang="en">
+    Note: Entries are maintained manually in <code>src/data/projects.json</code>.
+  </span>
+</p>
+
+<script>
+  const filterPanel = document.querySelector<HTMLElement>('[data-portfolio-filters]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'));
+  const visButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-filter-visibility]'),
+  );
+  const langButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-filter-language]'),
+  );
+  const tagButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-filter-tag]'),
+  );
+  const countEl = document.getElementById('filter-count');
+  const resetBtn = document.getElementById('filter-reset') as HTMLButtonElement | null;
+  const emptyResetBtn = document.getElementById('empty-reset');
+  const emptyState = document.getElementById('projects-empty');
+
+  const totalCount = Number(filterPanel?.dataset.totalCount ?? cards.length);
+
+  let selectedVisibility = 'all';
+  let selectedLanguage = 'all';
+  const selectedTags = new Set<string>();
+
+  function parseStringList(raw: string | undefined): string[] {
+    if (!raw) return [];
+    try {
+      const parsed: unknown = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === 'string') : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function updateCountLabel(visible: number): void {
+    if (!countEl) return;
+    const isEn = document.documentElement.dataset.lang === 'en';
+    countEl.textContent = isEn
+      ? `Showing ${visible} of ${totalCount} projects`
+      : `${visible} von ${totalCount} Projekten`;
+  }
+
+  function applyFilters(): void {
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const cardVis = card.dataset.visibility ?? '';
+      const cardLangs = parseStringList(card.dataset.languages);
+      const cardTags = parseStringList(card.dataset.tags);
+
+      const matchesVis = selectedVisibility === 'all' || cardVis === selectedVisibility;
+      const matchesLang = selectedLanguage === 'all' || cardLangs.includes(selectedLanguage);
+      const matchesTags =
+        selectedTags.size === 0 ||
+        Array.from(selectedTags).every((tag) => cardTags.includes(tag));
+
+      const show = matchesVis && matchesLang && matchesTags;
+      card.hidden = !show;
+      if (show) visibleCount += 1;
+    });
+
+    visButtons.forEach((btn) => {
+      btn.setAttribute(
+        'aria-pressed',
+        btn.dataset.filterVisibility === selectedVisibility ? 'true' : 'false',
+      );
+    });
+
+    langButtons.forEach((btn) => {
+      btn.setAttribute(
+        'aria-pressed',
+        btn.dataset.filterLanguage === selectedLanguage ? 'true' : 'false',
+      );
+    });
+
+    tagButtons.forEach((btn) => {
+      const tag = btn.dataset.filterTag ?? '';
+      btn.setAttribute('aria-pressed', selectedTags.has(tag) ? 'true' : 'false');
+    });
+
+    const hasActiveFilter =
+      selectedVisibility !== 'all' || selectedLanguage !== 'all' || selectedTags.size > 0;
+
+    if (resetBtn) {
+      resetBtn.disabled = !hasActiveFilter;
+    }
+
+    if (emptyState) {
+      emptyState.hidden = visibleCount !== 0;
+    }
+
+    updateCountLabel(visibleCount);
+  }
+
+  function resetFilters(): void {
+    selectedVisibility = 'all';
+    selectedLanguage = 'all';
+    selectedTags.clear();
+    applyFilters();
+  }
+
+  visButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedVisibility = btn.dataset.filterVisibility ?? 'all';
+      applyFilters();
+    });
+  });
+
+  langButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedLanguage = btn.dataset.filterLanguage ?? 'all';
+      applyFilters();
+    });
+  });
+
+  tagButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tag = btn.dataset.filterTag;
+      if (!tag) return;
+      if (selectedTags.has(tag)) {
+        selectedTags.delete(tag);
+      } else {
+        selectedTags.add(tag);
+      }
+      applyFilters();
+    });
+  });
+
+  resetBtn?.addEventListener('click', resetFilters);
+  emptyResetBtn?.addEventListener('click', resetFilters);
+  document.addEventListener('ctof:langchange', () => applyFilters());
+
+  applyFilters();
+</script>

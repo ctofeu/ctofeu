@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { impressumText } from '../../i18n/translations';
+import { getRoutes } from '../../utils/paths';
+
+const routes = getRoutes();
+---
+
+<BaseLayout
+  titleDe="Impressum — ctof.eu"
+  titleEn="Imprint — ctof.eu"
+  descriptionDe="Zentrales Impressum für ctof.eu."
+  descriptionEn="Central legal imprint for ctof.eu."
+  activeNav="impressum"
+  noindex={true}
+>
+  <header class="legal-header">
+    <p class="eyebrow">
+      <span data-i18n-lang="de">{impressumText.eyebrow.de}</span>
+      <span data-i18n-lang="en">{impressumText.eyebrow.en}</span>
+    </p>
+    <h1>
+      <span data-i18n-lang="de">{impressumText.title.de}</span>
+      <span data-i18n-lang="en">{impressumText.title.en}</span>
+    </h1>
+    <p class="lead">
+      <span data-i18n-lang="de">{impressumText.subtitle.de}</span>
+      <span data-i18n-lang="en">{impressumText.subtitle.en}</span>
+    </p>
+    <p class="legal-note">
+      <span data-i18n-lang="de">{impressumText.langNote.de}</span>
+      <span data-i18n-lang="en">{impressumText.langNote.en}</span>
+    </p>
+  </header>
+
+  <div class="legal-sections">
+    <section class="legal-card">
+      <h2>
+        <span data-i18n-lang="de">{impressumText.sectionProvider.de}</span>
+        <span data-i18n-lang="en">{impressumText.sectionProvider.en}</span>
+      </h2>
+      <dl class="legal-dl">
+        <dt>
+          <span data-i18n-lang="de">{impressumText.labelName.de}</span>
+          <span data-i18n-lang="en">{impressumText.labelName.en}</span>
+        </dt>
+        <dd>Dr. Christof Spanring</dd>
+
+        <dt>
+          <span data-i18n-lang="de">{impressumText.labelLocation.de}</span>
+          <span data-i18n-lang="en">{impressumText.labelLocation.en}</span>
+        </dt>
+        <dd>
+          Untere Augartenstrasse 34/5-6, 1020 Wien,{' '}
+          <span data-i18n-lang="de">Österreich</span>
+          <span data-i18n-lang="en">Austria</span>
+        </dd>
+
+        <dt>
+          <span data-i18n-lang="de">{impressumText.labelEmail.de}</span>
+          <span data-i18n-lang="en">{impressumText.labelEmail.en}</span>
+        </dt>
+        <dd><a href="mailto:code@ctof.eu">code@ctof.eu</a></dd>
+      </dl>
+    </section>
+
+    <section class="legal-card">
+      <h2>
+        <span data-i18n-lang="de">{impressumText.sectionTrade.de}</span>
+        <span data-i18n-lang="en">{impressumText.sectionTrade.en}</span>
+      </h2>
+      <dl class="legal-dl">
+        <dt>
+          <span data-i18n-lang="de">{impressumText.labelAuthority.de}</span>
+          <span data-i18n-lang="en">{impressumText.labelAuthority.en}</span>
+        </dt>
+        <dd>Magistrat der Stadt Wien</dd>
+
+        <dt>
+          <span data-i18n-lang="de">{impressumText.labelGisa.de}</span>
+          <span data-i18n-lang="en">{impressumText.labelGisa.en}</span>
+        </dt>
+        <dd>38970856</dd>
+
+        <dt>
+          <span data-i18n-lang="de">{impressumText.labelTradeDesc.de}</span>
+          <span data-i18n-lang="en">{impressumText.labelTradeDesc.en}</span>
+        </dt>
+        <dd>
+          freies Gewerbe: Dienstleistungen in der automatischen Datenverarbeitung und
+          Informationstechnik
+        </dd>
+
+        <dt>
+          <span data-i18n-lang="de">{impressumText.labelUid.de}</span>
+          <span data-i18n-lang="en">{impressumText.labelUid.en}</span>
+        </dt>
+        <dd>ATU82646647</dd>
+
+        <dt>
+          <span data-i18n-lang="de">{impressumText.labelChamber.de}</span>
+          <span data-i18n-lang="en">{impressumText.labelChamber.en}</span>
+        </dt>
+        <dd>Wirtschaftskammer Wien, Fachgruppe UBIT</dd>
+
+        <dt>
+          <span data-i18n-lang="de">{impressumText.labelLaw.de}</span>
+          <span data-i18n-lang="en">{impressumText.labelLaw.en}</span>
+        </dt>
+        <dd>
+          Gewerbeordnung (GewO),{' '}
+          <span data-i18n-lang="de">abrufbar unter </span>
+          <span data-i18n-lang="en">available at </span>
+          <a
+            href="https://www.ris.bka.gv.at"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            www.ris.bka.gv.at
+          </a>
+        </dd>
+      </dl>
+    </section>
+
+    <section class="legal-card">
+      <h2>
+        <span data-i18n-lang="de">{impressumText.sectionScope.de}</span>
+        <span data-i18n-lang="en">{impressumText.sectionScope.en}</span>
+      </h2>
+      <p>
+        <span data-i18n-lang="de">{impressumText.scopeBody.de}</span>
+        <span data-i18n-lang="en">{impressumText.scopeBody.en}</span>
+      </p>
+      <p>
+        <span data-i18n-lang="de">{impressumText.privacyBody.de}</span>
+        <span data-i18n-lang="en">{impressumText.privacyBody.en}</span>
+      </p>
+    </section>
+
+    <div>
+      <a class="btn btn-secondary" href={routes.portfolio}>
+        <span aria-hidden="true">←</span>
+        <span data-i18n-lang="de">{impressumText.backToPortfolio.de}</span>
+        <span data-i18n-lang="en">{impressumText.backToPortfolio.en}</span>
+      </a>
+    </div>
+  </div>
+</BaseLayout>

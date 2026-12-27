@@ -1,0 +1,59 @@
+[
+  {
+    "id": "spinnenland",
+    "slug": "spinnenland",
+    "title": "Spinnenland",
+    "summary": {
+      "de": "Kinderfreundliches, textfreies 3D-Voxel-Bau- und Erkundungsspiel im Browser (Three.js) – ohne Schaden oder Tod, mit Zero-Install Browser-P2P per QR-Code, Tag-/Nacht-Zyklus und 36 Sprachen.",
+      "en": "Kid-friendly, text-free 3D voxel building and exploration game in the browser (Three.js) — no combat or damage, zero-install browser P2P via QR code, day/night cycle, and 36 languages."
+    },
+    "visibility": "open-source",
+    "tags": ["TypeScript", "Three.js", "Game", "WebGL", "P2P", "PWA"],
+    "links": {
+      "repo": "https://github.com/ctofeu/spinnenland",
+      "demo": "https://ctofeu.github.io/spinnenland/"
+    },
+    "screenshots": ["/media/spinnenland.png"],
+    "languages": ["de", "en"],
+    "lastReviewed": "2026-12-28",
+    "featured": true
+  },
+  {
+    "id": "sharesketch",
+    "slug": "sharesketch",
+    "title": "ShareSketch",
+    "summary": {
+      "de": "Reiner Client-Szenariorechner für Einkommensanteile, Betreuungsaufteilungen und unverbindliche Unterhaltsskizzen (40 Ländermodelle inkl. 27/27 EU) mit lokaler Speicherung sowie URL-, QR- und JSON-Export.",
+      "en": "Client-only scenario sketch calculator for income shares, care splits, and non-binding maintenance flow checks (40 country models incl. 27/27 EU) with local storage and shareable URL, QR, and JSON export."
+    },
+    "visibility": "open-source",
+    "tags": ["TypeScript", "Calculator", "Privacy", "PWA", "QR"],
+    "links": {
+      "repo": "https://github.com/ctofeu/sharesketch",
+      "demo": "https://ctofeu.github.io/sharesketch/"
+    },
+    "screenshots": ["/media/sharesketch.png"],
+    "languages": ["de", "en"],
+    "lastReviewed": "2026-12-28",
+    "featured": true
+  },
+  {
+    "id": "helixear",
+    "slug": "helixear",
+    "title": "HelixEar",
+    "summary": {
+      "de": "Browserbasiertes Spiral-Instrument und Gehörtraining (Web Audio API, Multi-Touch, adaptives Tuning, Split-View & Pop-out-DSP) mit Teilen per QR-Code und JSON-Export.",
+      "en": "Browser-based spiral instrument and ear-training app (Web Audio API, multi-touch, adaptive tuning, split-view & pop-out DSP) with QR sharing and JSON export."
+    },
+    "visibility": "open-source",
+    "tags": ["JavaScript", "Web Audio API", "Music", "PWA", "Ear Training"],
+    "links": {
+      "repo": "https://github.com/ctofeu/helixear",
+      "demo": "https://ctofeu.github.io/helixear/"
+    },
+    "screenshots": ["/media/helixear.png"],
+    "languages": ["de"],
+    "lastReviewed": "2026-12-28",
+    "featured": true
+  }
+]

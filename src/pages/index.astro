@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PortfolioView from '../components/PortfolioView.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import rawProjects from '../data/projects.json';
+import { loadProjects } from '../types/project';
+import { homeText } from '../i18n/translations';
+import { getRoutes, isPortfolioSubpath } from '../utils/paths';
+
+const projects = loadProjects(rawProjects);
+const routes = getRoutes();
+const portfolioRoot = isPortfolioSubpath();
+
+const featured = projects.filter((p) => p.featured);
+const highlights = (featured.length > 0 ? featured : projects).slice(0, 3);
+---
+
+{
+  portfolioRoot ? (
+    <BaseLayout
+      titleDe="Portfolio — ctof.eu"
+      titleEn="Portfolio — ctof.eu"
+      descriptionDe="Projektübersicht von ctof.eu — filterbar nach Sichtbarkeit, Sprache und Tags."
+      descriptionEn="Project portfolio from ctof.eu — filterable by visibility, language, and tags."
+      activeNav="portfolio"
+    >
+      <PortfolioView projects={projects} compactIntro={true} />
+    </BaseLayout>
+  ) : (
+    <BaseLayout
+      titleDe="ctof.eu — Portfolio"
+      titleEn="ctof.eu — Portfolio"
+      descriptionDe="Kurzprofil und Portfolio von ctof.eu — KI-gestützte Entwicklung, Web & IT in Wien."
+      descriptionEn="Profile and portfolio of ctof.eu — AI-assisted development, web & IT in Vienna."
+      activeNav="home"
+    >
+      <section class="hero">
+        <p class="eyebrow">
+          <span data-i18n-lang="de">{homeText.eyebrow.de}</span>
+          <span data-i18n-lang="en">{homeText.eyebrow.en}</span>
+        </p>
+        <h1>{homeText.headline.de}</h1>
+        <p class="lead">
+          <span data-i18n-lang="de">{homeText.lead.de}</span>
+          <span data-i18n-lang="en">{homeText.lead.en}</span>
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={routes.portfolio}>
+            <span data-i18n-lang="de">{homeText.ctaPortfolio.de}</span>
+            <span data-i18n-lang="en">{homeText.ctaPortfolio.en}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-secondary" href={routes.impressum} rel="nofollow">
+            <span data-i18n-lang="de">{homeText.ctaContact.de}</span>
+            <span data-i18n-lang="en">{homeText.ctaContact.en}</span>
+          </a>
+        </div>
+      </section>
+
+      {highlights.length > 0 && (
+        <section class="section">
+          <div class="section-header">
+            <h2>
+              <span data-i18n-lang="de">{homeText.highlightsTitle.de}</span>
+              <span data-i18n-lang="en">{homeText.highlightsTitle.en}</span>
+            </h2>
+            <a href={routes.portfolio}>
+              <span data-i18n-lang="de">{homeText.highlightsAll.de} →</span>
+              <span data-i18n-lang="en">{homeText.highlightsAll.en} →</span>
+            </a>
+          </div>
+          <div class="projects-grid">
+            {highlights.map((project) => (
+              <ProjectCard project={project} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section class="contact-card">
+        <h2>
+          <span data-i18n-lang="de">{homeText.contactTitle.de}</span>
+          <span data-i18n-lang="en">{homeText.contactTitle.en}</span>
+        </h2>
+        <p>
+          <span data-i18n-lang="de">{homeText.contactBody.de} </span>
+          <span data-i18n-lang="en">{homeText.contactBody.en} </span>
+          <a href={routes.impressum} rel="nofollow">
+            <span data-i18n-lang="de">Impressum</span>
+            <span data-i18n-lang="en">Imprint</span>
+          </a>.
+        </p>
+      </section>
+    </BaseLayout>
+  )
+}

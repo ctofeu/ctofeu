@@ -1,0 +1,343 @@
+---
+import '../styles/global.css';
+import { getRoutes, isPortfolioSubpath, withBase } from '../utils/paths';
+import { footerText, navText } from '../i18n/translations';
+
+interface Props {
+  titleDe: string;
+  titleEn: string;
+  descriptionDe: string;
+  descriptionEn: string;
+  activeNav: 'home' | 'portfolio' | 'impressum';
+  noindex?: boolean;
+}
+
+const {
+  titleDe,
+  titleEn,
+  descriptionDe,
+  descriptionEn,
+  activeNav,
+  noindex = false,
+} = Astro.props;
+
+const routes = getRoutes();
+const portfolioRoot = isPortfolioSubpath();
+const faviconHref = withBase('/favicon.svg');
+const robotsContent = noindex ? 'noindex, nofollow, noarchive' : 'index, follow';
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="de" data-lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-title-de={titleDe} data-title-en={titleEn}>{titleDe}</title>
+    <meta
+      name="description"
+      content={descriptionDe}
+      data-desc-de={descriptionDe}
+      data-desc-en={descriptionEn}
+    />
+    <meta name="robots" content={robotsContent} />
+    <link rel="icon" type="image/svg+xml" href={faviconHref} />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        try {
+          const savedTheme = localStorage.getItem('ctof-theme');
+          if (savedTheme === 'light' || savedTheme === 'dark') {
+            root.dataset.theme = savedTheme;
+          } else {
+            const prefersDark =
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.theme = prefersDark ? 'dark' : 'light';
+          }
+        } catch {
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          root.dataset.theme = prefersDark ? 'dark' : 'light';
+        }
+
+        let lang = 'de';
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const queryLang = params.get('lang');
+          if (queryLang === 'de' || queryLang === 'en') {
+            lang = queryLang;
+          } else {
+            const savedLang = localStorage.getItem('ctof-lang');
+            if (savedLang === 'de' || savedLang === 'en') {
+              lang = savedLang;
+            }
+          }
+        } catch {
+          lang = 'de';
+        }
+
+        root.dataset.lang = lang;
+        root.lang = lang;
+
+        const titleEl = document.querySelector('title[data-title-de]');
+        if (titleEl) {
+          const nextTitle =
+            lang === 'en'
+              ? titleEl.getAttribute('data-title-en')
+              : titleEl.getAttribute('data-title-de');
+          if (nextTitle) document.title = nextTitle;
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">
+      <span data-i18n-lang="de">{navText.skipToContent.de}</span>
+      <span data-i18n-lang="en">{navText.skipToContent.en}</span>
+    </a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={routes.home}>
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>ctof.eu</span>
+        </a>
+
+        <div class="header-right">
+          <nav class="site-nav" aria-label={navText.mainNavLabel.de}>
+            {
+              !portfolioRoot && (
+                <a
+                  class="nav-link"
+                  href={routes.home}
+                  aria-current={activeNav === 'home' ? 'page' : undefined}
+                >
+                  <span data-i18n-lang="de">{navText.home.de}</span>
+                  <span data-i18n-lang="en">{navText.home.en}</span>
+                </a>
+              )
+            }
+            <a
+              class="nav-link"
+              href={routes.portfolio}
+              aria-current={activeNav === 'portfolio' ? 'page' : undefined}
+            >
+              <span data-i18n-lang="de">{navText.portfolio.de}</span>
+              <span data-i18n-lang="en">{navText.portfolio.en}</span>
+            </a>
+            <a
+              class="nav-link"
+              href={routes.impressum}
+              rel="nofollow"
+              aria-current={activeNav === 'impressum' ? 'page' : undefined}
+            >
+              <span data-i18n-lang="de">{navText.impressum.de}</span>
+              <span data-i18n-lang="en">{navText.impressum.en}</span>
+            </a>
+          </nav>
+
+          <div class="controls">
+            <div
+              class="segmented"
+              role="group"
+              aria-label={navText.langSwitchLabel.de}
+            >
+              <button
+                type="button"
+                class="segmented-btn"
+                data-lang-btn="de"
+                aria-pressed="true"
+              >
+                DE
+              </button>
+              <button
+                type="button"
+                class="segmented-btn"
+                data-lang-btn="en"
+                aria-pressed="false"
+              >
+                EN
+              </button>
+            </div>
+
+            <button
+              type="button"
+              class="icon-btn"
+              id="theme-toggle"
+              aria-label={navText.themeSwitchLabel.de}
+              title={navText.themeSwitchLabel.de}
+            >
+              <svg
+                class="theme-icon-moon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <svg
+                class="theme-icon-sun"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="site-main">
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-meta">
+          <span>© {year} ctof.eu</span>
+          <span>
+            <span data-i18n-lang="de">{footerText.note.de}</span>
+            <span data-i18n-lang="en">{footerText.note.en}</span>
+          </span>
+        </div>
+
+        <div class="footer-links">
+          <a href={routes.portfolio}>
+            <span data-i18n-lang="de">{navText.portfolio.de}</span>
+            <span data-i18n-lang="en">{navText.portfolio.en}</span>
+          </a>
+          <a href={routes.impressum} rel="nofollow">
+            <span data-i18n-lang="de">{navText.impressum.de}</span>
+            <span data-i18n-lang="en">{navText.impressum.en}</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      const langButtons = document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]');
+      const themeToggle = document.getElementById('theme-toggle');
+      const titleEl = document.querySelector('title[data-title-de]');
+      const descEl = document.querySelector('meta[name="description"][data-desc-de]');
+
+      function getCurrentLang(): 'de' | 'en' {
+        return root.dataset.lang === 'en' ? 'en' : 'de';
+      }
+
+      function applyLang(lang: 'de' | 'en', persist: boolean): void {
+        root.dataset.lang = lang;
+        root.lang = lang;
+
+        langButtons.forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.langBtn === lang ? 'true' : 'false');
+        });
+
+        if (titleEl) {
+          const nextTitle =
+            lang === 'en'
+              ? titleEl.getAttribute('data-title-en')
+              : titleEl.getAttribute('data-title-de');
+          if (nextTitle) document.title = nextTitle;
+        }
+
+        if (descEl) {
+          const nextDesc =
+            lang === 'en'
+              ? descEl.getAttribute('data-desc-en')
+              : descEl.getAttribute('data-desc-de');
+          if (nextDesc) descEl.setAttribute('content', nextDesc);
+        }
+
+        if (themeToggle) {
+          const label =
+            lang === 'en' ? 'Toggle color theme' : 'Farbschema wechseln';
+          themeToggle.setAttribute('aria-label', label);
+          themeToggle.setAttribute('title', label);
+        }
+
+        if (persist) {
+          try {
+            localStorage.setItem('ctof-lang', lang);
+          } catch {
+            // Storage unavailable — continue without persistence
+          }
+        }
+
+        document.dispatchEvent(new CustomEvent('ctof:langchange', { detail: { lang } }));
+      }
+
+      function applyTheme(theme: 'light' | 'dark', persist: boolean): void {
+        root.dataset.theme = theme;
+        if (themeToggle) {
+          themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+        }
+        if (persist) {
+          try {
+            localStorage.setItem('ctof-theme', theme);
+          } catch {
+            // Storage unavailable — continue without persistence
+          }
+        }
+      }
+
+      // Sync initial UI states with head script values
+      applyLang(getCurrentLang(), false);
+      const initialTheme: 'light' | 'dark' =
+        root.dataset.theme === 'dark' ? 'dark' : 'light';
+      applyTheme(initialTheme, false);
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.langBtn === 'en' ? 'en' : 'de';
+          applyLang(next, true);
+        });
+      });
+
+      themeToggle?.addEventListener('click', () => {
+        const next: 'light' | 'dark' =
+          root.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(next, true);
+      });
+
+      // Follow system preference changes if the user has not stored a manual override
+      if (window.matchMedia) {
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        const onChange = (event: MediaQueryListEvent) => {
+          try {
+            const saved = localStorage.getItem('ctof-theme');
+            if (saved === 'light' || saved === 'dark') return;
+          } catch {
+            // Ignore storage errors
+          }
+          applyTheme(event.matches ? 'dark' : 'light', false);
+        };
+        if (typeof mq.addEventListener === 'function') {
+          mq.addEventListener('change', onChange);
+        }
+      }
+    </script>
+  </body>
+</html>
