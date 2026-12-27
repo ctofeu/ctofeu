@@ -1,9 +1,8 @@
 ## Hi there 👋
 
 - I'm currently learning to create diverse AI assisted projects.
-- Reach me by visiting my impressum.
+- Reach me by visiting my [imprint](https://ctof.eu/impressum).
 - My passion is to foster and advocate for more creativity and friendliness.
-- Look me up on ctof.eu
 
 <!--
 **ctofeu/ctofeu** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
