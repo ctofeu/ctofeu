@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { impressumText } from '../../i18n/translations';
+import T from '../../components/T.astro';
 import { getRoutes } from '../../utils/paths';
 
 const routes = getRoutes();
@@ -15,133 +15,72 @@ const routes = getRoutes();
   noindex={true}
 >
   <header class="legal-header">
-    <p class="eyebrow">
-      <span data-i18n-lang="de">{impressumText.eyebrow.de}</span>
-      <span data-i18n-lang="en">{impressumText.eyebrow.en}</span>
-    </p>
-    <h1>
-      <span data-i18n-lang="de">{impressumText.title.de}</span>
-      <span data-i18n-lang="en">{impressumText.title.en}</span>
-    </h1>
+    <h1><T de="Impressum" en="Imprint" /></h1>
     <p class="lead">
-      <span data-i18n-lang="de">{impressumText.subtitle.de}</span>
-      <span data-i18n-lang="en">{impressumText.subtitle.en}</span>
+      <T
+        de="Zentrale rechtliche Angaben für ctof.eu und alle verknüpften Projekte unter github.com/ctofeu."
+        en="Central legal notice for ctof.eu and all linked projects under github.com/ctofeu."
+      />
     </p>
     <p class="legal-note">
-      <span data-i18n-lang="de">{impressumText.langNote.de}</span>
-      <span data-i18n-lang="en">{impressumText.langNote.en}</span>
+      <T de="Maßgeblich ist die deutsche Fassung." en="The German version is legally authoritative." />
     </p>
   </header>
 
   <div class="legal-sections">
     <section class="legal-card">
-      <h2>
-        <span data-i18n-lang="de">{impressumText.sectionProvider.de}</span>
-        <span data-i18n-lang="en">{impressumText.sectionProvider.en}</span>
-      </h2>
+      <h2><T de="Anbieter & Kontakt" en="Provider & Contact" /></h2>
       <dl class="legal-dl">
-        <dt>
-          <span data-i18n-lang="de">{impressumText.labelName.de}</span>
-          <span data-i18n-lang="en">{impressumText.labelName.en}</span>
-        </dt>
+        <dt><T de="Anbieter" en="Provider" /></dt>
         <dd>Dr. Christof Spanring</dd>
 
-        <dt>
-          <span data-i18n-lang="de">{impressumText.labelLocation.de}</span>
-          <span data-i18n-lang="en">{impressumText.labelLocation.en}</span>
-        </dt>
-        <dd>
-          Untere Augartenstrasse 34/5-6, 1020 Wien,{' '}
-          <span data-i18n-lang="de">Österreich</span>
-          <span data-i18n-lang="en">Austria</span>
-        </dd>
+        <dt><T de="Standort" en="Location" /></dt>
+        <dd>Untere Augartenstrasse 34/5-6, 1020 Wien, <T de="Österreich" en="Austria" /></dd>
 
-        <dt>
-          <span data-i18n-lang="de">{impressumText.labelEmail.de}</span>
-          <span data-i18n-lang="en">{impressumText.labelEmail.en}</span>
-        </dt>
+        <dt><T de="E-Mail" en="Email" /></dt>
         <dd><a href="mailto:code@ctof.eu">code@ctof.eu</a></dd>
       </dl>
     </section>
 
     <section class="legal-card">
-      <h2>
-        <span data-i18n-lang="de">{impressumText.sectionTrade.de}</span>
-        <span data-i18n-lang="en">{impressumText.sectionTrade.en}</span>
-      </h2>
+      <h2><T de="Gewerbe & Kennungen" en="Trade & Identifiers" /></h2>
       <dl class="legal-dl">
-        <dt>
-          <span data-i18n-lang="de">{impressumText.labelAuthority.de}</span>
-          <span data-i18n-lang="en">{impressumText.labelAuthority.en}</span>
-        </dt>
+        <dt><T de="Behörde" en="Authority" /></dt>
         <dd>Magistrat der Stadt Wien</dd>
 
-        <dt>
-          <span data-i18n-lang="de">{impressumText.labelGisa.de}</span>
-          <span data-i18n-lang="en">{impressumText.labelGisa.en}</span>
-        </dt>
+        <dt><T de="GISA-Zahl" en="GISA Number" /></dt>
         <dd>38970856</dd>
 
-        <dt>
-          <span data-i18n-lang="de">{impressumText.labelTradeDesc.de}</span>
-          <span data-i18n-lang="en">{impressumText.labelTradeDesc.en}</span>
-        </dt>
-        <dd>
-          freies Gewerbe: Dienstleistungen in der automatischen Datenverarbeitung und
-          Informationstechnik
-        </dd>
+        <dt><T de="Gewerbe" en="Trade" /></dt>
+        <dd>freies Gewerbe: Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik</dd>
 
-        <dt>
-          <span data-i18n-lang="de">{impressumText.labelUid.de}</span>
-          <span data-i18n-lang="en">{impressumText.labelUid.en}</span>
-        </dt>
+        <dt><T de="UID-Nummer" en="VAT ID (UID)" /></dt>
         <dd>ATU82646647</dd>
 
-        <dt>
-          <span data-i18n-lang="de">{impressumText.labelChamber.de}</span>
-          <span data-i18n-lang="en">{impressumText.labelChamber.en}</span>
-        </dt>
+        <dt><T de="Mitgliedschaft" en="Membership" /></dt>
         <dd>Wirtschaftskammer Wien, Fachgruppe UBIT</dd>
 
-        <dt>
-          <span data-i18n-lang="de">{impressumText.labelLaw.de}</span>
-          <span data-i18n-lang="en">{impressumText.labelLaw.en}</span>
-        </dt>
+        <dt><T de="Rechtsvorschriften" en="Applicable Law" /></dt>
         <dd>
-          Gewerbeordnung (GewO),{' '}
-          <span data-i18n-lang="de">abrufbar unter </span>
-          <span data-i18n-lang="en">available at </span>
-          <a
-            href="https://www.ris.bka.gv.at"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            www.ris.bka.gv.at
-          </a>
+          Gewerbeordnung (GewO), <T de="abrufbar unter " en="available at " />
+          <a href="https://www.ris.bka.gv.at" target="_blank" rel="noopener noreferrer">www.ris.bka.gv.at</a>
         </dd>
       </dl>
     </section>
 
     <section class="legal-card">
-      <h2>
-        <span data-i18n-lang="de">{impressumText.sectionScope.de}</span>
-        <span data-i18n-lang="en">{impressumText.sectionScope.en}</span>
-      </h2>
+      <h2><T de="Hinweis zum Datenschutz" en="Privacy Note" /></h2>
       <p>
-        <span data-i18n-lang="de">{impressumText.scopeBody.de}</span>
-        <span data-i18n-lang="en">{impressumText.scopeBody.en}</span>
-      </p>
-      <p>
-        <span data-i18n-lang="de">{impressumText.privacyBody.de}</span>
-        <span data-i18n-lang="en">{impressumText.privacyBody.en}</span>
+        <T
+          de="Diese Website ist rein statisch — ohne Cookies, ohne Analytics und ohne Tracking. Sprache und Farbschema werden erst bei aktivem Klick lokal im Browser (localStorage) gespeichert."
+          en="This website is purely static — with no cookies, no analytics, and no tracking. Language and color theme are only saved in local browser storage (localStorage) when you actively toggle them."
+        />
       </p>
     </section>
 
     <div>
       <a class="btn btn-secondary" href={routes.portfolio}>
-        <span aria-hidden="true">←</span>
-        <span data-i18n-lang="de">{impressumText.backToPortfolio.de}</span>
-        <span data-i18n-lang="en">{impressumText.backToPortfolio.en}</span>
+        <T de="← Zum Portfolio" en="← Back to portfolio" />
       </a>
     </div>
   </div>

@@ -1,17 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PortfolioView from '../../components/PortfolioView.astro';
-import rawProjects from '../../data/projects.json';
-import { loadProjects } from '../../types/project';
-
-const projects = loadProjects(rawProjects);
+import { projects } from '../../types/project';
 ---
 
 <BaseLayout
   titleDe="Portfolio — ctof.eu"
   titleEn="Portfolio — ctof.eu"
-  descriptionDe="Projektübersicht von ctof.eu — filterbar nach Sichtbarkeit, Sprache und Tags."
-  descriptionEn="Project portfolio from ctof.eu — filterable by visibility, language, and tags."
+  descriptionDe="Browser-Projekte von ctof.eu — direkt ausprobierbar, ohne Konto und ohne Installation."
+  descriptionEn="Browser projects from ctof.eu — ready to try right away, with no account and no installation."
   activeNav="portfolio"
 >
   <PortfolioView projects={projects} />

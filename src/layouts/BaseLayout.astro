@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
+import T from '../components/T.astro';
 import { getRoutes, isPortfolioSubpath, withBase } from '../utils/paths';
-import { footerText, navText } from '../i18n/translations';
 
 interface Props {
   titleDe: string;
@@ -12,19 +12,9 @@ interface Props {
   noindex?: boolean;
 }
 
-const {
-  titleDe,
-  titleEn,
-  descriptionDe,
-  descriptionEn,
-  activeNav,
-  noindex = false,
-} = Astro.props;
-
+const { titleDe, titleEn, descriptionDe, descriptionEn, activeNav, noindex = false } = Astro.props;
 const routes = getRoutes();
 const portfolioRoot = isPortfolioSubpath();
-const faviconHref = withBase('/favicon.svg');
-const robotsContent = noindex ? 'noindex, nofollow, noarchive' : 'index, follow';
 const year = new Date().getFullYear();
 ---
 
@@ -34,68 +24,39 @@ const year = new Date().getFullYear();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title data-title-de={titleDe} data-title-en={titleEn}>{titleDe}</title>
-    <meta
-      name="description"
-      content={descriptionDe}
-      data-desc-de={descriptionDe}
-      data-desc-en={descriptionEn}
-    />
-    <meta name="robots" content={robotsContent} />
-    <link rel="icon" type="image/svg+xml" href={faviconHref} />
+    <meta name="description" content={descriptionDe} data-desc-de={descriptionDe} data-desc-en={descriptionEn} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow, noarchive' : 'index, follow'} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <script is:inline>
       (() => {
         const root = document.documentElement;
+        const prefersDark = () => window.matchMedia?.('(prefers-color-scheme: dark)').matches;
         try {
-          const savedTheme = localStorage.getItem('ctof-theme');
-          if (savedTheme === 'light' || savedTheme === 'dark') {
-            root.dataset.theme = savedTheme;
-          } else {
-            const prefersDark =
-              window.matchMedia &&
-              window.matchMedia('(prefers-color-scheme: dark)').matches;
-            root.dataset.theme = prefersDark ? 'dark' : 'light';
-          }
+          const t = localStorage.getItem('ctof-theme');
+          root.dataset.theme = t === 'light' || t === 'dark' ? t : prefersDark() ? 'dark' : 'light';
         } catch {
-          const prefersDark =
-            window.matchMedia &&
-            window.matchMedia('(prefers-color-scheme: dark)').matches;
-          root.dataset.theme = prefersDark ? 'dark' : 'light';
+          root.dataset.theme = prefersDark() ? 'dark' : 'light';
         }
 
         let lang = 'de';
         try {
-          const params = new URLSearchParams(window.location.search);
-          const queryLang = params.get('lang');
-          if (queryLang === 'de' || queryLang === 'en') {
-            lang = queryLang;
-          } else {
-            const savedLang = localStorage.getItem('ctof-lang');
-            if (savedLang === 'de' || savedLang === 'en') {
-              lang = savedLang;
-            }
-          }
-        } catch {
-          lang = 'de';
-        }
+          const q = new URLSearchParams(window.location.search).get('lang');
+          const s = localStorage.getItem('ctof-lang');
+          if (q === 'de' || q === 'en') lang = q;
+          else if (s === 'de' || s === 'en') lang = s;
+        } catch {}
 
         root.dataset.lang = lang;
         root.lang = lang;
-
         const titleEl = document.querySelector('title[data-title-de]');
-        if (titleEl) {
-          const nextTitle =
-            lang === 'en'
-              ? titleEl.getAttribute('data-title-en')
-              : titleEl.getAttribute('data-title-de');
-          if (nextTitle) document.title = nextTitle;
-        }
+        const nextTitle = titleEl?.getAttribute(lang === 'en' ? 'data-title-en' : 'data-title-de');
+        if (nextTitle) document.title = nextTitle;
       })();
     </script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">
-      <span data-i18n-lang="de">{navText.skipToContent.de}</span>
-      <span data-i18n-lang="en">{navText.skipToContent.en}</span>
+      <T de="Zum Inhalt springen" en="Skip to content" />
     </a>
 
     <header class="site-header">
@@ -106,100 +67,32 @@ const year = new Date().getFullYear();
         </a>
 
         <div class="header-right">
-          <nav class="site-nav" aria-label={navText.mainNavLabel.de}>
-            {
-              !portfolioRoot && (
-                <a
-                  class="nav-link"
-                  href={routes.home}
-                  aria-current={activeNav === 'home' ? 'page' : undefined}
-                >
-                  <span data-i18n-lang="de">{navText.home.de}</span>
-                  <span data-i18n-lang="en">{navText.home.en}</span>
-                </a>
-              )
-            }
-            <a
-              class="nav-link"
-              href={routes.portfolio}
-              aria-current={activeNav === 'portfolio' ? 'page' : undefined}
-            >
-              <span data-i18n-lang="de">{navText.portfolio.de}</span>
-              <span data-i18n-lang="en">{navText.portfolio.en}</span>
+          <nav class="site-nav" aria-label="Navigation">
+            {!portfolioRoot && (
+              <a class="nav-link" href={routes.home} aria-current={activeNav === 'home' ? 'page' : undefined}>
+                <T de="Start" en="Home" />
+              </a>
+            )}
+            <a class="nav-link" href={routes.portfolio} aria-current={activeNav === 'portfolio' ? 'page' : undefined}>
+              <T de="Portfolio" en="Portfolio" />
             </a>
-            <a
-              class="nav-link"
-              href={routes.impressum}
-              rel="nofollow"
-              aria-current={activeNav === 'impressum' ? 'page' : undefined}
-            >
-              <span data-i18n-lang="de">{navText.impressum.de}</span>
-              <span data-i18n-lang="en">{navText.impressum.en}</span>
+            <a class="nav-link" href={routes.impressum} rel="nofollow" aria-current={activeNav === 'impressum' ? 'page' : undefined}>
+              <T de="Impressum" en="Imprint" />
             </a>
           </nav>
 
           <div class="controls">
-            <div
-              class="segmented"
-              role="group"
-              aria-label={navText.langSwitchLabel.de}
-            >
-              <button
-                type="button"
-                class="segmented-btn"
-                data-lang-btn="de"
-                aria-pressed="true"
-              >
-                DE
-              </button>
-              <button
-                type="button"
-                class="segmented-btn"
-                data-lang-btn="en"
-                aria-pressed="false"
-              >
-                EN
-              </button>
+            <div class="segmented" role="group" aria-label="Sprache / Language">
+              <button type="button" class="segmented-btn" data-lang-btn="de" aria-pressed="true">DE</button>
+              <button type="button" class="segmented-btn" data-lang-btn="en" aria-pressed="false">EN</button>
             </div>
-
-            <button
-              type="button"
-              class="icon-btn"
-              id="theme-toggle"
-              aria-label={navText.themeSwitchLabel.de}
-              title={navText.themeSwitchLabel.de}
-            >
-              <svg
-                class="theme-icon-moon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
+            <button type="button" class="icon-btn" id="theme-toggle" aria-label="Farbschema wechseln" title="Farbschema wechseln">
+              <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
               </svg>
-              <svg
-                class="theme-icon-sun"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
+              <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="4"></circle>
-                <path d="M12 2v2"></path>
-                <path d="M12 20v2"></path>
-                <path d="m4.93 4.93 1.41 1.41"></path>
-                <path d="m17.66 17.66 1.41 1.41"></path>
-                <path d="M2 12h2"></path>
-                <path d="M20 12h2"></path>
-                <path d="m6.34 17.66-1.41 1.41"></path>
-                <path d="m19.07 4.93-1.41 1.41"></path>
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
               </svg>
             </button>
           </div>
@@ -215,129 +108,57 @@ const year = new Date().getFullYear();
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <div class="footer-meta">
-          <span>© {year} ctof.eu</span>
-          <span>
-            <span data-i18n-lang="de">{footerText.note.de}</span>
-            <span data-i18n-lang="en">{footerText.note.en}</span>
-          </span>
-        </div>
-
+        <span>© {year} ctof.eu</span>
         <div class="footer-links">
-          <a href={routes.portfolio}>
-            <span data-i18n-lang="de">{navText.portfolio.de}</span>
-            <span data-i18n-lang="en">{navText.portfolio.en}</span>
-          </a>
-          <a href={routes.impressum} rel="nofollow">
-            <span data-i18n-lang="de">{navText.impressum.de}</span>
-            <span data-i18n-lang="en">{navText.impressum.en}</span>
-          </a>
+          <a href={routes.portfolio}><T de="Portfolio" en="Portfolio" /></a>
+          <a href={routes.impressum} rel="nofollow"><T de="Impressum" en="Imprint" /></a>
         </div>
       </div>
     </footer>
 
     <script>
       const root = document.documentElement;
-      const langButtons = document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]');
-      const themeToggle = document.getElementById('theme-toggle');
+      const langBtns = document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]');
+      const themeBtn = document.getElementById('theme-toggle');
       const titleEl = document.querySelector('title[data-title-de]');
       const descEl = document.querySelector('meta[name="description"][data-desc-de]');
 
-      function getCurrentLang(): 'de' | 'en' {
-        return root.dataset.lang === 'en' ? 'en' : 'de';
-      }
-
-      function applyLang(lang: 'de' | 'en', persist: boolean): void {
+      const setLang = (lang: 'de' | 'en', save: boolean) => {
         root.dataset.lang = lang;
         root.lang = lang;
-
-        langButtons.forEach((btn) => {
-          btn.setAttribute('aria-pressed', btn.dataset.langBtn === lang ? 'true' : 'false');
-        });
-
-        if (titleEl) {
-          const nextTitle =
-            lang === 'en'
-              ? titleEl.getAttribute('data-title-en')
-              : titleEl.getAttribute('data-title-de');
-          if (nextTitle) document.title = nextTitle;
+        langBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.langBtn === lang)));
+        const nextTitle = titleEl?.getAttribute(lang === 'en' ? 'data-title-en' : 'data-title-de');
+        if (nextTitle) document.title = nextTitle;
+        const nextDesc = descEl?.getAttribute(lang === 'en' ? 'data-desc-en' : 'data-desc-de');
+        if (nextDesc) descEl?.setAttribute('content', nextDesc);
+        if (themeBtn) {
+          const label = lang === 'en' ? 'Toggle color theme' : 'Farbschema wechseln';
+          themeBtn.setAttribute('aria-label', label);
+          themeBtn.setAttribute('title', label);
         }
-
-        if (descEl) {
-          const nextDesc =
-            lang === 'en'
-              ? descEl.getAttribute('data-desc-en')
-              : descEl.getAttribute('data-desc-de');
-          if (nextDesc) descEl.setAttribute('content', nextDesc);
-        }
-
-        if (themeToggle) {
-          const label =
-            lang === 'en' ? 'Toggle color theme' : 'Farbschema wechseln';
-          themeToggle.setAttribute('aria-label', label);
-          themeToggle.setAttribute('title', label);
-        }
-
-        if (persist) {
-          try {
-            localStorage.setItem('ctof-lang', lang);
-          } catch {
-            // Storage unavailable — continue without persistence
-          }
-        }
-
+        if (save) try { localStorage.setItem('ctof-lang', lang); } catch {}
         document.dispatchEvent(new CustomEvent('ctof:langchange', { detail: { lang } }));
-      }
+      };
 
-      function applyTheme(theme: 'light' | 'dark', persist: boolean): void {
+      const setTheme = (theme: 'light' | 'dark', save: boolean) => {
         root.dataset.theme = theme;
-        if (themeToggle) {
-          themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-        }
-        if (persist) {
-          try {
-            localStorage.setItem('ctof-theme', theme);
-          } catch {
-            // Storage unavailable — continue without persistence
-          }
-        }
-      }
+        themeBtn?.setAttribute('aria-pressed', String(theme === 'dark'));
+        if (save) try { localStorage.setItem('ctof-theme', theme); } catch {}
+      };
 
-      // Sync initial UI states with head script values
-      applyLang(getCurrentLang(), false);
-      const initialTheme: 'light' | 'dark' =
-        root.dataset.theme === 'dark' ? 'dark' : 'light';
-      applyTheme(initialTheme, false);
+      setLang(root.dataset.lang === 'en' ? 'en' : 'de', false);
+      setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light', false);
 
-      langButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const next = btn.dataset.langBtn === 'en' ? 'en' : 'de';
-          applyLang(next, true);
-        });
+      langBtns.forEach((b) =>
+        b.addEventListener('click', () => setLang(b.dataset.langBtn === 'en' ? 'en' : 'de', true)),
+      );
+      themeBtn?.addEventListener('click', () =>
+        setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true),
+      );
+      window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+        try { if (localStorage.getItem('ctof-theme')) return; } catch {}
+        setTheme(e.matches ? 'dark' : 'light', false);
       });
-
-      themeToggle?.addEventListener('click', () => {
-        const next: 'light' | 'dark' =
-          root.dataset.theme === 'dark' ? 'light' : 'dark';
-        applyTheme(next, true);
-      });
-
-      // Follow system preference changes if the user has not stored a manual override
-      if (window.matchMedia) {
-        const mq = window.matchMedia('(prefers-color-scheme: dark)');
-        const onChange = (event: MediaQueryListEvent) => {
-          try {
-            const saved = localStorage.getItem('ctof-theme');
-            if (saved === 'light' || saved === 'dark') return;
-          } catch {
-            // Ignore storage errors
-          }
-          applyTheme(event.matches ? 'dark' : 'light', false);
-        };
-        if (typeof mq.addEventListener === 'function') {
-          mq.addEventListener('change', onChange);
-        }
-      }
     </script>
   </body>
 </html>

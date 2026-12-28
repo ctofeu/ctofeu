@@ -1,20 +1,17 @@
 ---
-import { getProjectLanguages, type ProjectEntry } from '../types/project';
-import { portfolioText, visibilityLabels } from '../i18n/translations';
+import T from './T.astro';
+import { VISIBILITY_LABELS, projectLanguages, type Project } from '../types/project';
 import { withBase } from '../utils/paths';
 
 interface Props {
-  project: ProjectEntry;
+  project: Project;
 }
 
 const { project } = Astro.props;
-const languages = getProjectLanguages(project);
-const visLabel = visibilityLabels[project.visibility];
-const screenshot = project.screenshots && project.screenshots.length > 0
-  ? withBase(project.screenshots[0])
-  : null;
-const hasLinks = Boolean(project.links.repo || project.links.demo || project.links.docs);
-const hasFooter = hasLinks || Boolean(project.lastReviewed);
+const langs = projectLanguages(project);
+const visLabel = VISIBILITY_LABELS[project.visibility];
+const screenshot = project.screenshots?.[0] ? withBase(project.screenshots[0]) : null;
+const hasLinks = Boolean(project.links.demo || project.links.repo || project.links.docs);
 ---
 
 <article
@@ -23,100 +20,49 @@ const hasFooter = hasLinks || Boolean(project.lastReviewed);
   data-project-card
   data-visibility={project.visibility}
   data-tags={JSON.stringify(project.tags)}
-  data-languages={JSON.stringify(languages)}
+  data-languages={JSON.stringify(langs)}
 >
-  <div class="card-meta">
-    <span class={`badge badge-${project.visibility}`}>
-      <span data-i18n-lang="de">{visLabel.de}</span>
-      <span data-i18n-lang="en">{visLabel.en}</span>
-    </span>
-    <span class="lang-badges" aria-label="Languages">
-      {languages.map((lang) => (
-        <span class="lang-pill">{lang.toUpperCase()}</span>
-      ))}
-    </span>
+  {screenshot && (
+    <div class="card-media">
+      <img src={screenshot} alt={project.title} loading="lazy" decoding="async" />
+    </div>
+  )}
+
+  <div class="card-head">
+    <h2 class="card-title">{project.title}</h2>
+    <div class="card-meta">
+      {project.visibility !== 'open-source' && (
+        <span class="badge"><T de={visLabel.de} en={visLabel.en} /></span>
+      )}
+      {langs.map((l) => <span class="lang-pill">{l.toUpperCase()}</span>)}
+    </div>
   </div>
 
-  {
-    screenshot && (
-      <div class="card-media">
-        <img
-          src={screenshot}
-          alt={`${project.title} preview`}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-    )
-  }
+  <p class="card-summary"><T de={project.summary.de} en={project.summary.en} /></p>
 
-  <h3 class="card-title">{project.title}</h3>
+  {project.tags.length > 0 && (
+    <ul class="tag-list" aria-label="Tags">
+      {project.tags.map((tag) => <li class="tag-item">{tag}</li>)}
+    </ul>
+  )}
 
-  <p class="card-summary">
-    <span data-i18n-lang="de">{project.summary.de}</span>
-    <span data-i18n-lang="en">{project.summary.en}</span>
-  </p>
-
-  {
-    project.tags.length > 0 && (
-      <ul class="tag-list" aria-label="Tags">
-        {project.tags.map((tag) => (
-          <li class="tag-item">{tag}</li>
-        ))}
-      </ul>
-    )
-  }
-
-  {
-    hasFooter && (
-      <div class="card-footer">
-        <div class="card-links">
-          {project.links.repo && (
-            <a
-              class="card-link"
-              href={project.links.repo}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-i18n-lang="de">{portfolioText.linkRepo.de}</span>
-              <span data-i18n-lang="en">{portfolioText.linkRepo.en}</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          )}
-          {project.links.demo && (
-            <a
-              class="card-link"
-              href={project.links.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-i18n-lang="de">{portfolioText.linkDemo.de}</span>
-              <span data-i18n-lang="en">{portfolioText.linkDemo.en}</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          )}
-          {project.links.docs && (
-            <a
-              class="card-link"
-              href={project.links.docs}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-i18n-lang="de">{portfolioText.linkDocs.de}</span>
-              <span data-i18n-lang="en">{portfolioText.linkDocs.en}</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          )}
-        </div>
-
-        {project.lastReviewed && (
-          <span class="card-date">
-            <span data-i18n-lang="de">{portfolioText.lastReviewed.de}: </span>
-            <span data-i18n-lang="en">{portfolioText.lastReviewed.en}: </span>
-            <time datetime={project.lastReviewed}>{project.lastReviewed}</time>
-          </span>
-        )}
-      </div>
-    )
-  }
+  {hasLinks && (
+    <div class="card-links">
+      {project.links.demo && (
+        <a href={project.links.demo} target="_blank" rel="noopener noreferrer">
+          <T de="Ausprobieren ↗" en="Open app ↗" />
+        </a>
+      )}
+      {project.links.repo && (
+        <a href={project.links.repo} target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+      )}
+      {project.links.docs && (
+        <a href={project.links.docs} target="_blank" rel="noopener noreferrer">
+          <T de="Doku ↗" en="Docs ↗" />
+        </a>
+      )}
+    </div>
+  )}
 </article>
